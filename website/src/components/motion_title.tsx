@@ -27,6 +27,7 @@ function createPaper() {
 
 function createParticles(ctx: CanvasRenderingContext2D) {
   ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = '#fff';
   ctx.font = 'bold 152px Arial, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('Robotics Hub', 540, 172, 970);
