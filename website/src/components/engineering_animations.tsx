@@ -43,13 +43,13 @@ function CircuitAnimation() {
         <svg viewBox="0 0 540 302" role="img" aria-labelledby="current-title current-desc">
           <title id="current-title">Interactive series circuit</title>
           <desc id="current-desc">2.4 volt battery, switch, 220 ohm resistor and red LED. The switch is {closed ? 'closed and the LED is modeled as on' : 'open and the LED is modeled as off'}.</desc>
-          <rect x="8" y="8" width="524" height="286" rx="15" fill="#f6f7f5" stroke="#d5dcd5"/>
+          <rect x="8" y="8" width="524" height="286" rx="15" fill="#091e20" stroke="#547470"/>
           <g className="lab-svg-wire">
             <path d="M74 137V69H141M183 69H230M350 69H452V126M452 171V237H74V173"/>
             <path d="M54 137h40M63 149h22M54 161h40M63 173h22"/>
-            <circle cx="145" cy="69" r="4" fill="#fff"/><circle cx="179" cy="69" r="4" fill="#fff"/>
+            <circle cx="145" cy="69" r="4" fill="#102c2c"/><circle cx="179" cy="69" r="4" fill="#102c2c"/>
             <path d={closed ? 'M149 69H175' : 'M149 69L175 45'}/>
-            <rect x="230" y="53" width="120" height="32" rx="4" fill="#fff"/>
+            <rect x="230" y="53" width="120" height="32" rx="4" fill="#102c2c"/>
             <path d="M431 126h42l-21 37zM431 163h42M452 163v8" fill={closed ? '#f2d4cf' : '#fff'} stroke={closed ? '#a6473d' : '#202821'}/>
           </g>
           <g stroke={closed ? '#a6473d' : '#93a098'} fill="none" strokeWidth="2.5" strokeLinecap="round">
@@ -57,7 +57,7 @@ function CircuitAnimation() {
           </g>
           {closed && <g>
             <path data-testid="current-path" className={moving ? 'flow-path flow-playing' : 'flow-path'} d="M85 69H137M187 69H225M355 69H452V120M452 180V237H85" />
-            <path d="M104 62l11 7-11 7M445 99l7 11 7-11M182 230l-11 7 11 7" stroke="#286045" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M104 62l11 7-11 7M445 99l7 11 7-11M182 230l-11 7 11 7" stroke="#73fbd0" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
           </g>}
           <g className="lab-svg-text">
             <text x="39" y="132">+</text><text x="39" y="178">−</text><text x="36" y="204">2.4 V</text>
@@ -116,25 +116,25 @@ function PwmAnimation() {
         <svg viewBox="0 0 540 310" role="img" aria-labelledby="pwm-title pwm-desc">
           <title id="pwm-title">Motor command and PWM waveform</title>
           <desc id="pwm-desc">A conceptual motor showing a {direction} command and a digital waveform with {effective} percent duty cycle across two equal periods.</desc>
-          <rect x="8" y="8" width="524" height="294" rx="15" fill="#f6f7f5" stroke="#d5dcd5"/>
+          <rect x="8" y="8" width="524" height="294" rx="15" fill="#091e20" stroke="#547470"/>
           <g className="lab-svg-wire">
-            <rect x="77" y="31" width="126" height="76" rx="8" fill="#fff"/>
+            <rect x="77" y="31" width="126" height="76" rx="8" fill="#102c2c"/>
             <path d="M203 51h35m-35 35h35"/>
-            <rect x="238" y="37" width="133" height="65" rx="9" fill="#e6efe8"/>
+            <rect x="238" y="37" width="133" height="65" rx="9" fill="#163f39"/>
             <path d="M371 69h43" strokeWidth="8"/>
-            <circle cx="430" cy="69" r="29" fill="#fff"/>
+            <circle cx="430" cy="69" r="29" fill="#102c2c"/>
             <g data-testid="motor-marker" className={motion && effective > 0 ? `shaft-moving ${direction === 'reverse' ? 'shaft-reverse' : ''}` : ''}>
-              <path d="M430 69V47" stroke="#286045" strokeWidth="5"/>
-              <circle cx="430" cy="69" r="4" fill="#286045"/>
+              <path d="M430 69V47" stroke="#73fbd0" strokeWidth="5"/>
+              <circle cx="430" cy="69" r="4" fill="#73fbd0"/>
             </g>
           </g>
           <g className="lab-svg-text"><text x="140" y="73" textAnchor="middle">Driver</text><text x="304" y="73" textAnchor="middle" fontWeight="700">DC motor</text><text x="430" y="117" textAnchor="middle" fontSize="13">{effective === 0 ? 'No drive' : direction}</text></g>
-          <rect x="74" y="132" width="407" height="90" rx="5" fill="#fff" stroke="#d5dcd5"/>
-          <path d="M87 136V220M277 136V220M467 136V220" stroke="#cbd4cd" strokeDasharray="4 4" strokeWidth="1.5"/>
-          <path d="M87 145H467M87 207H467" stroke="#d5dcd5" fill="none"/>
-          <path data-testid="pwm-wave" d={voltagePath} stroke="#286045" strokeWidth="3.5" fill="none" strokeLinejoin="round"/>
+          <rect x="74" y="132" width="407" height="90" rx="5" fill="#102c2c" stroke="#547470"/>
+          <path d="M87 136V220M277 136V220M467 136V220" stroke="#628781" strokeDasharray="4 4" strokeWidth="1.5"/>
+          <path d="M87 145H467M87 207H467" stroke="#547470" fill="none"/>
+          <path data-testid="pwm-wave" d={voltagePath} stroke="#73fbd0" strokeWidth="3.5" fill="none" strokeLinejoin="round"/>
           <g data-testid="pwm-cursor" className={motion ? 'pwm-cursor-moving' : ''}>
-            <path d="M87 134V218" stroke="#98722a" strokeWidth="2.5"/><circle cx="87" cy="134" r="4" fill="#98722a"/>
+            <path d="M87 134V218" stroke="#ffc273" strokeWidth="2.5"/><circle cx="87" cy="134" r="4" fill="#ffc273"/>
           </g>
           <g className="lab-svg-text"><text x="24" y="150" fontSize="14">HIGH</text><text x="28" y="211" fontSize="14">LOW</text><text x="87" y="244" textAnchor="middle">0</text><text x="277" y="244" textAnchor="middle">T</text><text x="467" y="244" textAnchor="middle">2T</text><text x="270" y="274" textAnchor="middle" className="lab-svg-muted">Equal period, variable on-time</text></g>
         </svg>
@@ -198,16 +198,16 @@ function DecisionAnimation() {
           <svg viewBox="0 0 540 214" role="img" aria-labelledby="decision-title decision-desc">
             <title id="decision-title">Simplified robot decision environment</title>
             <desc id="decision-desc">{observed}. The model robot {moving ? 'moves forward in the clear scenario' : 'remains stopped'}.</desc>
-            <rect x="8" y="8" width="524" height="198" rx="15" fill="#f6f7f5" stroke="#d5dcd5"/>
-            <path d="M40 105H500" stroke="#cbd4cd" strokeWidth="2" strokeDasharray="8 8"/>
-            {scenario !== 'stale' && <path d={moving ? 'M303 105L476 45V165Z' : 'M174 105L476 45V165Z'} fill="#d9e9db" fillOpacity=".75" stroke="#548567" strokeDasharray="6 6"/>}
+            <rect x="8" y="8" width="524" height="198" rx="15" fill="#091e20" stroke="#547470"/>
+            <path d="M40 105H500" stroke="#628781" strokeWidth="2" strokeDasharray="8 8"/>
+            {scenario !== 'stale' && <path d={moving ? 'M303 105L476 45V165Z' : 'M174 105L476 45V165Z'} fill="#17483e" fillOpacity=".75" stroke="#68dfba" strokeDasharray="6 6"/>}
             <g className="decision-rover" data-testid="decision-rover" style={{ transform: moving ? 'translateX(129px)' : 'translateX(0px)' }}>
-              <rect x="61" y="63" width="116" height="84" rx="12" fill="#e6efe8" stroke="#286045" strokeWidth="2.5"/>
-              {[74, 132].map(x => <g key={x}><rect x={x} y="55" width="33" height="16" rx="5" fill="#364a3e"/><rect x={x} y="139" width="33" height="16" rx="5" fill="#364a3e"/></g>)}
-              <rect x="84" y="86" width="54" height="38" rx="5" fill="#fff" stroke="#286045"/>
-              <text x="111" y="110" className="lab-svg-text" textAnchor="middle" fontSize="14" fontWeight="700">MCU</text><circle cx="168" cy="97" r="4" fill="#286045"/><circle cx="168" cy="113" r="4" fill="#286045"/>
+              <rect x="61" y="63" width="116" height="84" rx="12" fill="#163f39" stroke="#73fbd0" strokeWidth="2.5"/>
+              {[74, 132].map(x => <g key={x}><rect x={x} y="55" width="33" height="16" rx="5" fill="#b1c6c2"/><rect x={x} y="139" width="33" height="16" rx="5" fill="#b1c6c2"/></g>)}
+              <rect x="84" y="86" width="54" height="38" rx="5" fill="#102c2c" stroke="#73fbd0"/>
+              <text x="111" y="110" className="lab-svg-text" textAnchor="middle" fontSize="14" fontWeight="700">MCU</text><circle cx="168" cy="97" r="4" fill="#73fbd0"/><circle cx="168" cy="113" r="4" fill="#73fbd0"/>
             </g>
-            {scenario === 'blocked' && <g><rect x="403" y="62" width="82" height="87" rx="6" fill="#f9e6e3" stroke="#ad4e45" strokeWidth="2"/><text x="444" y="108" className="lab-svg-text" textAnchor="middle" fontSize="14" fontWeight="700">Obstacle</text></g>}
+            {scenario === 'blocked' && <g><rect x="403" y="62" width="82" height="87" rx="6" fill="#502b2d" stroke="#ff9689" strokeWidth="2"/><text x="444" y="108" className="lab-svg-text" textAnchor="middle" fontSize="14" fontWeight="700">Obstacle</text></g>}
             {scenario === 'stale' && <text x="361" y="110" className="lab-svg-text" textAnchor="middle">No fresh input</text>}
             <text x="270" y="188" className="lab-svg-text" textAnchor="middle" fontWeight="700">{step === 3 ? output : observed}</text>
           </svg>
