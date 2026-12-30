@@ -1,7 +1,10 @@
-import type { NextConfig } from "next";
-
+import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: '/robonova', destination: '/system', permanent: true },
+      { source: '/meet-robonova', destination: '/architecture', permanent: true },
+    ];
+  },
 };
-
 export default nextConfig;

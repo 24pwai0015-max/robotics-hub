@@ -1,130 +1,83 @@
-<div align="center">
+# Robotics Hub
 
-<img src="./resources/robonova-header-animated.svg" alt="RoboNova — Autonomous Intelligence &amp; Neural Robotics" width="100%" />
+An engineering workspace for robotics, electronics, embedded systems, artificial intelligence, and autonomous system development.
 
-# RoboNova
+The objective is to learn physical systems from first principles, build small reproducible experiments, then integrate perception and agentic AI with bounded, independently validated control systems. The autonomous service robot remains a concept, not a delivered prototype.
 
-### *Building Intelligent Machines — From Circuits to Embodied Autonomous Systems*
+## Current development
 
-[![Phase 0: Foundation](https://img.shields.io/badge/Phase%200-Foundation%20(Week%202)-f59e0b?style=for-the-badge&logo=cpu&logoColor=black&color=f59e0b)](./learning/phase-0/)
-[![Day 6: Complete](https://img.shields.io/badge/Day%206-Circuit%20Integration%20%26%20Troubleshooting-10b981?style=for-the-badge&logo=circuitverse&logoColor=white&color=10b981)](./learning/phase-0/week-2/day-6/notes.md)
-[![Theme: Amber Black](https://img.shields.io/badge/Theme-Amber%20Black%20Tesla%20Cyber-0d0e12?style=for-the-badge&logo=tesla&logoColor=ffb000&color=181a22)](./resources/robonova-header-animated.svg)
-[![Status: Active Engineering](https://img.shields.io/badge/Status-Active%20Engineering-0ea5e9?style=for-the-badge&logo=statuspage&logoColor=white)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-gray?style=for-the-badge&color=262626)](./LICENSE)
+Updated December 30, 2026.
 
-<p align="center">
-  <b>Identity:</b> <code>robo.0x</code> &nbsp;•&nbsp;
-  <b>Mission:</b> Autonomous Robotics, Neural Systems &amp; Physical AI &nbsp;•&nbsp;
-  <b>Current Focus:</b> Power Architecture &amp; Subsystem Integration
-</p>
+| Area | Evidence status |
+| --- | --- |
+| Robot anatomy, joints, actuators, sensors | Studied; concept design recorded |
+| Electrical fundamentals, Ohm's law, breadboard and troubleshooting | Studied; historical assignments and quizzes retained |
+| Battery and multimeter fundamentals | Studied; voltage/resistance readings provisional |
+| [Current-limited red LED](hardware/led_circuit/README.md) | Physically demonstrated (student-reported illumination); wiring and reliable measurements pending |
+| [Single-motor control lab](simulation/motor_control/README.md) | Implemented in software and tested in simulation only |
+| DC motor, driver, ESP32 | Hardware inventory recorded; powered testing pending |
+| Vision, AI agents, autonomy | Planned |
 
----
+[Progress log](PROGRESS.md) · [Hardware inventory](hardware/hardware_inventory.md) · [Learning index](learning/README.md)
 
-</div>
+## How the workspace is organized
 
-## Overview
+| Domain | Contents |
+| --- | --- |
+| [Robotics fundamentals](learning/robotics_fundamentals/) | Anatomy, robot types, joints, actuators, sensors, concept design |
+| [Electronics](learning/electronics/) | Power, resistance, components, breadboards, circuit integration, measurement |
+| [Motor control](learning/motor_control/) | DC motor fundamentals and prerequisites |
+| [Hardware](hardware/) | Inventory and physical experiment records |
+| [Simulation](simulation/) | Reproducible software-only motor-control model and tests |
+| [Website](website/) | Next.js learning portal and interactive calculations |
+| [Documentation](docs/) | Working standards, historical design brief and migration record |
 
-**RoboNova** is an end-to-end robotics engineering endeavor chronicling the journey from physical hardware fundamentals to a fully autonomous, intelligent robotic assistant. Every milestone is built from first principles, rigorously tested, verified with real-world circuits, and documented in production-grade detail.
+## Engineering workflow
 
-```text
-       ┌──────────────┐         ┌──────────────┐         ┌──────────────┐
-       │   👁️ SENSE   │  ───►   │   🧠 THINK   │  ───►   │    ⚙️ ACT    │
-       │ Sensors & HW │         │ Embedded MCU │         │ Motor Driver │
-       └──────────────┘         └──────────────┘         └──────────────┘
-              ▲                        ▲                        ▲
-              └────────────────────────┴────────────────────────┘
-                       COMMON GROUND (GND) & POWER BUS
+Learn → Understand → Document → Implement → Verify.
+
+- Distinguish a theoretical calculation, software simulation, physical observation and validated measurement.
+- Verify component ratings and supply compatibility before energizing new circuits.
+- Record assumptions, test conditions, actual results and unresolved issues.
+- Keep AI planning separate from safety-critical actuation; add deterministic limits and stop conditions before connecting any agent to hardware.
+
+## Practical work
+
+Start with [battery capacity](learning/electronics/battery_capacity/notes.md), [meter operation](learning/electronics/multimeter_operation/notes.md), [breadboard connectivity](learning/electronics/breadboard_connections/notes.md), and [current limiting](learning/electronics/resistor_networks/notes.md). The [LED experiment](hardware/led_circuit/README.md) records the first reported illumination.
+
+Next: [DC motor fundamentals](learning/motor_control/dc_motor_fundamentals/notes.md). Replace the meter battery and confirm the motor and driver specifications before powered work.
+
+## Getting started
+
+Read the learning notes on GitHub, or clone the repository and open the offline simulation in a browser. For developer verification:
+
+```bash
+cd simulation/motor_control
+python tools/build.py
+python tests/verify.py
 ```
 
----
+Run the learning portal:
 
-##  Core Engineering Principle
-
-> **FIRST LEARN → THEN UNDERSTAND → THEN DOCUMENT → THEN IMPLEMENT**
-
-1. **Understand electrical behavior first:** Measure before guessing.
-2. **Design power paths deliberately:** Separate sensitive logic power from high-current inductive motor paths.
-3. **Protect the control electronics:** Always incorporate flyback diodes and decoupling against inductive back-EMF spikes.
-4. **Enforce Common Reference:** Every signal path demands an uninterrupted Common Ground (GND).
-
----
-
-## Progress & Curriculum Roadmap
-
-### Phase 0 — Foundation
-
-| Week | Focus Area | Status | Key Highlights |
-| :---: | :--- | :---: | :--- |
-| **Week 1** | **Robotics Fundamentals & Actuators** | **COMPLETE ** | Robot mechanics, sensor types, DC/servo/stepper motors, PWM control |
-| **Week 2** | **Electronics, Circuitry & Power Architecture** | **ACTIVE ** | Ohm’s Law, breadboard prototyping, component physics, power domains |
-
-#### 🔬 Week 2 Breakdown:
-- **Day 1:** Electrical Fundamentals ($V, I, R$, Power)
-- **Day 2:** Ohm's Law & Circuit Calculations
-- **Day 3:** Visual Circuit Analysis & Schematic Reading
-- **Day 4:** Electronic Components (Resistors, Capacitors, Diodes, Transistors)
-- **Day 5:** Breadboard & Basic Circuits (Quiz: 100% Top Score)
-- **Day 6:** **Basic Circuit Integration & Troubleshooting **
-  - Open, closed, and short circuits under real robot loads
-  - Voltage drop during motor startup and stall conditions
-  - Inductive kickback ($V = -L \frac{di}{dt}$) and flyback diode protection
-  - Parallel power distribution architectures (PDB vs single-rail)
-  - Voltage regulation and isolated power domains ($12\text{V}$ Motor / $5\text{V}$ Logic / $3.3\text{V}$ Sensor)
-  - Common ground reference verification
-  - 6-step troubleshooting workflow: `Observe → Isolate → Test → Identify → Fix → Retest`
-  - Complete with 12 engineering-grade visual schematics
-
----
-
-##  Electrical Architecture Mental Model
-
-```text
-                         🔋 CENTRAL BATTERY (LiPo 11.1V - 12V)
-                                       │
-                                       ▼
-                             POWER DISTRIBUTION BUS
-                                       │
-             ┌─────────────────────────┼─────────────────────────┐
-             ▼                         ▼                         ▼
-      VOLTAGE REGULATOR           SENSOR POWER              HIGH-POWER MOTOR
-     (Buck DC-DC 5V/3.3V)         (Regulated)               DRIVER (H-Bridge)
-             ▼                         ▼                         ▼
-       🧠 MCU / LOGIC             👁️ SENSORS               ⚙️ ACTUATORS / MOTORS
-       (Controller Core)        (Ultrasonic / IMU)         (Inductive Coil Load)
-             │                         ▲                         ▲
-             │                         │                         │
-             └──────── SIGNAL / DATA BUS ────────────────────────┘
-                                       │
-                    COMMON GROUND (GND) REFERENCE
+```bash
+cd website
+npm ci
+npm run dev
 ```
 
----
+See [website instructions](website/README.md) for lint, type checking and production build. See [contribution standards](CONTRIBUTING.md) for naming and evidence conventions.
 
-## Repository Structure
+## Roadmap
 
-```text
-roboNova/
-├── learning/
-│   └── phase-0/
-│       ├── week-1/              # Robot fundamentals, kinematics, actuators
-│       └── week-2/
-│           ├── day-1/           # Voltage, current, power
-│           ├── day-2/           # Ohm's law
-│           ├── day-3/           # Visual circuit models
-│           ├── day-4/           # Discrete components
-│           ├── day-5/           # Breadboard integration & quiz
-│           └── day-6/           # Circuit Integration & Troubleshooting (12 schematics)
-│               ├── images/      # Clean vector/high-res engineering visuals
-│               └── notes.md     # Comprehensive theory and integration guide
-├── resources/
-│   └── robonova-header-animated.svg   # Tesla-inspired animated header (Amber & Black)
-├── website/                     # Next.js 3D interactive learning lab & builder portal
-├── docs/                        # Specifications, datasheets & design docs
-└── hardware/                    # Schematics, BOM, and CAD models
-```
+1. Finish basic electrical measurements and DC motor characterization.
+2. Establish driver compatibility and bench-test bounded control with ESP32.
+3. Integrate sensor feedback, microcontroller telemetry and deterministic control.
+4. Explore perception, computer vision and navigation in simulation.
+5. Investigate agent planning over an explicit, validated command interface.
+6. Select a feasible final-year prototype after proof-of-concept results and budget review.
 
----
+Current tools: ESP32 (owned, integration pending), Python, C++, JavaScript, TypeScript, Next.js and Git. ROS, computer vision libraries, ML frameworks and a larger robot are future investigation areas.
 
-## 📜 License
+## License
 
-Distributed under the [MIT License](./LICENSE). Designed and built with ❤️ by `robo.0x`.
+[MIT License](LICENSE), copyright 2026 24pwai0015-max.
