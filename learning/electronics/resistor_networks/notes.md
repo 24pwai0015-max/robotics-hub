@@ -28,3 +28,9 @@ All numerical values are illustrative. The actual supply voltage, LED forward vo
 Student correctly explained current limiting, polarity of the ordinary resistor, current vs resistance, general brightness behavior and series resistance; parallel resistance required guided explanation.
 
 [Physical LED record](../../../hardware/led_circuit/README.md)
+
+## Visual model
+
+![Animated current-path diagram using the theoretical 220 Ω series resistor.](../../../docs/animations/led_current_path.svg)
+
+The animated dashes indicate conventional current direction rather than particle speed. This diagram is a calculation model, not verified physical wiring.

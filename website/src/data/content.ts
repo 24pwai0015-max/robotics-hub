@@ -1,7 +1,7 @@
-export const repository = 'https://github.com/24pwai0015-max/robonova';
+export const repository = 'https://github.com/24pwai0015-max/robotics-hub';
 export const source = (path: string) => `${repository}/blob/main/${path}`;
 export const navigation = [
-  ['/', 'Overview'], ['/learning-lab', 'Learning'], ['/projects', 'Experiments'],
+  ['/', 'Overview'], ['/learning-lab', 'Learning'], ['/animations', 'Visual lab'], ['/projects', 'Experiments'],
   ['/journey', 'Progress'], ['/system', 'System'], ['/architecture', 'Architecture'],
   ['/builder', 'Builder'], ['/connect', 'Connect'],
 ] as const;

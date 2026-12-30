@@ -9,7 +9,7 @@ export default function HomePage() {
           <p className="eyebrow">Engineering workspace</p>
           <h1>From circuits<br />to intelligent machines.</h1>
           <p className="lede">A first-principles robotics journey, connecting electronics, embedded control, perception and AI through reproducible experiments.</p>
-          <div className="actions"><Link className="button primary" href="/learning-lab">Explore learning</Link><Link className="button" href="/projects">View experiments</Link></div>
+          <div className="actions"><Link className="button primary" href="/learning-lab">Explore learning</Link><Link className="button" href="/projects">View experiments</Link><Link className="button" href="/animations">Open visual lab</Link></div>
         </div>
         <aside className="summary">
           <h2>Current bench status</h2>

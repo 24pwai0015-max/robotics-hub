@@ -112,3 +112,52 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted)
 @media(prefers-reduced-motion: reduce) {
  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Educational visual lab. Playback is opt-in and visual-only. */
+.visual-jumps { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .91rem; font-weight: 650; }
+.visual-lab { display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); align-items: center; gap: 36px; padding: 30px; margin: 0 0 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; scroll-margin-top: 20px; }
+.visual-controls, .visual-figure { min-width: 0; }
+.visual-controls .eyebrow { margin-bottom: 7px; }
+.visual-controls h2 { font-size: clamp(1.5rem,2.7vw,2rem); margin-bottom: 13px; }
+.visual-controls label { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: .88rem; font-weight: 650; margin: 14px 0 6px; }
+.visual-controls select { min-height: 44px; }
+.visual-range { display: block; width: 100%; accent-color: var(--accent); margin: 16px 0; }
+.visual-range:focus-visible { outline: 3px solid #245c97; outline-offset: 4px; }
+.visual-readout { display: flex; flex-direction: column; gap: 5px; padding: 14px 17px; margin: 20px 0 0; border-left: 3px solid var(--accent); background: #f0f5f0; min-width: 0; }
+.visual-readout.compact { margin-top: 16px; }
+.visual-label { font-size: .79rem; color: var(--accent); font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.visual-readout output { font-size: clamp(2rem,4.4vw,3rem); font-weight: 670; letter-spacing: -.04em; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.visual-readout output span { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
+.visual-decision-text { font-size: 1.26rem; line-height: 1.25; overflow-wrap: anywhere; }
+.visual-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 13px; }
+.visual-actions button { font: inherit; font-size: .88rem; font-weight: 670; cursor: pointer; }
+.visual-actions button:disabled { opacity: .58; cursor: not-allowed; }
+.visual-figure { margin-bottom: 0; }
+.visual-figure svg { display: block; width: 100%; height: auto; }
+.visual-figure figcaption { margin-top: 10px; }
+.lab-svg-wire { stroke: #202821; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.lab-svg-text { font-family: system-ui,sans-serif; font-size: 16px; fill: #202821; }
+.lab-svg-muted { fill: #515e54; }
+.flow-path { stroke: #2e8052; stroke-width: 4; stroke-dasharray: 8 14; stroke-linecap: round; fill: none; }
+.flow-playing { animation: current-flow 1.2s linear infinite; }
+@keyframes current-flow { to { stroke-dashoffset: -44; } }
+.pwm-cursor-moving { animation: pwm-scan 3.8s linear infinite; }
+@keyframes pwm-scan { from { transform: translateX(0); } to { transform: translateX(380px); } }
+.shaft-moving { transform-origin: 430px 69px; animation: direction-rotate 2.4s linear infinite; }
+.shaft-reverse { animation-direction: reverse; }
+@keyframes direction-rotate { to { transform: rotate(360deg); } }
+.decision-rover { transition: transform 550ms ease-out; }
+.phase-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 5px 0 12px; }
+.phase-list li { border-radius: 5px; border: 1px solid var(--line); padding: 11px 12px; display: flex; flex-direction: column; background: var(--bg); min-width: 0; }
+.phase-list li.phase-active { background: var(--accent-bg); border: 2px solid var(--accent); padding: 10px 11px; }
+.phase-list strong { font-size: .91rem; }
+.phase-list span { font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+@media(max-width: 760px) {
+ .visual-lab { grid-template-columns: 1fr; gap: 15px; padding: 19px; }
+ .visual-jumps { gap: 6px 16px; }
+ .visual-figure figcaption { margin-top: 5px; }
+}
+@media(prefers-reduced-motion: reduce) {
+ .flow-playing, .pwm-cursor-moving, .shaft-moving { animation: none !important; }
+ .decision-rover { transition: none !important; }
+}

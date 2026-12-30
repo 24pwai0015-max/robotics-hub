@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="386" viewBox="0 0 760 386" role="img" aria-labelledby="title desc">
+  <title id="title">How a robot decides to stop</title>
+  <desc id="desc">Conceptual robot sees an obstacle, proposes forward motion, checks the command against a safety condition, and issues a stop. The animation plays once for 4.8 seconds; no hardware is connected.</desc>
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#202821}
+    .small{font-size:15px;fill:#515e54}.label{font-size:17px;font-weight:700}
+    .sense{animation:sense 4.8s linear 1 both}.plan{animation:plan 4.8s linear 1 both}
+    .check{animation:check 4.8s linear 1 both}.act{animation:act 4.8s linear 1 both}
+    .beam{animation:beam 4.8s linear 1 both}.request{animation:request 4.8s linear 1 both}
+    @keyframes sense{0%,23%{fill:#dceee1;stroke:#286045;stroke-width:2.5}25%,100%{fill:#fff;stroke:#d5dcd5;stroke-width:1}}
+    @keyframes plan{0%,23%,49%,100%{fill:#fff;stroke:#d5dcd5;stroke-width:1}25%,47%{fill:#dceee1;stroke:#286045;stroke-width:2.5}}
+    @keyframes check{0%,48%,75%,100%{fill:#fff;stroke:#d5dcd5;stroke-width:1}51%,73%{fill:#f5e9cc;stroke:#98722a;stroke-width:2.5}}
+    @keyframes act{0%,73%{fill:#fff;stroke:#d5dcd5;stroke-width:1}76%,100%{fill:#f9e6e3;stroke:#ad4e45;stroke-width:2.5}}
+    @keyframes beam{0%,22%{opacity:1}27%,100%{opacity:.35}}
+    @keyframes request{0%,23%{opacity:0}25%,47%{opacity:1}52%,100%{opacity:0}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect x=".5" y=".5" width="759" height="385" rx="15" fill="#f6f7f5" stroke="#d5dcd5"/>
+  <text x="28" y="37" font-size="24" font-weight="700">A robot decides to stop</text>
+  <text x="28" y="61" class="small">Conceptual control loop · no connected hardware</text>
+  <!-- Sensor field and robot top view. The robot must remain stationary when the path is blocked. -->
+  <rect x="28" y="81" width="704" height="135" rx="9" fill="#fff" stroke="#d5dcd5"/>
+  <path d="M65 148H695" stroke="#cbd4cd" stroke-width="2" stroke-dasharray="8 8"/>
+  <g class="beam" opacity=".35">
+    <path d="M247 146L554 100V196Z" fill="#c0ddc8" fill-opacity=".65" stroke="#286045" stroke-dasharray="6 6"/>
+    <path d="M247 146H554" stroke="#286045" stroke-width="2"/>
+  </g>
+  <g>
+    <rect x="97" y="98" width="150" height="96" rx="14" fill="#e6efe8" stroke="#286045" stroke-width="2.5"/>
+    <rect x="113" y="90" width="38" height="17" rx="5" fill="#364a3e"/>
+    <rect x="113" y="185" width="38" height="17" rx="5" fill="#364a3e"/>
+    <rect x="194" y="90" width="38" height="17" rx="5" fill="#364a3e"/>
+    <rect x="194" y="185" width="38" height="17" rx="5" fill="#364a3e"/>
+    <rect x="128" y="121" width="62" height="50" rx="5" fill="#fff" stroke="#286045"/>
+    <path d="M136 121v-6m12 6v-6m12 6v-6m12 6v-6m-24 56v6m12-6v6m12-6v6" stroke="#286045" stroke-width="1.5"/>
+    <text x="159" y="150" text-anchor="middle" font-size="16" font-weight="680">MCU</text>
+    <circle cx="236" cy="137" r="5" fill="#286045"/><circle cx="236" cy="155" r="5" fill="#286045"/>
+  </g>
+  <g class="request" opacity="0"><path d="M276 172h126m-13-8 13 8-13 8" fill="none" stroke="#286045" stroke-width="3" stroke-linecap="round"/><text x="339" y="196" text-anchor="middle" font-size="15">Forward request</text></g>
+  <path d="M515 92v110" stroke="#ad4e45" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="554" y="100" width="130" height="96" rx="6" fill="#f9e6e3" stroke="#ad4e45" stroke-width="2"/>
+  <path d="M574 120l90 56m-90-26 44 26m2-56 44 27" stroke="#e3b7b0" stroke-width="2"/>
+  <text x="619" y="153" text-anchor="middle" font-weight="700" font-size="18">Obstacle</text>
+  <text x="405" y="111" text-anchor="middle" class="small">Sensor observation</text>
+  <!-- The four steps use a readable final state even when motion is disabled. -->
+  <g stroke="#a7b6ab" stroke-width="2" fill="none" stroke-linecap="round"><path d="M193 273h15m-5-5 5 5-5 5M371 273h15m-5-5 5 5-5 5M549 273h15m-5-5 5 5-5 5"/></g>
+  <g>
+    <rect class="sense" x="28" y="237" width="165" height="83" rx="8" fill="#fff" stroke="#d5dcd5"/>
+    <rect class="plan" x="206" y="237" width="165" height="83" rx="8" fill="#fff" stroke="#d5dcd5"/>
+    <rect class="check" x="384" y="237" width="165" height="83" rx="8" fill="#fff" stroke="#d5dcd5"/>
+    <rect class="act" x="562" y="237" width="170" height="83" rx="8" fill="#f9e6e3" stroke="#ad4e45" stroke-width="2"/>
+    <text x="42" y="266" class="label">Sense</text><text x="42" y="290" class="small">Path blocked</text>
+    <text x="220" y="266" class="label">Plan</text><text x="220" y="290" class="small">Ask to move</text>
+    <text x="398" y="266" class="label">Validate</text><text x="398" y="290" class="small">Reject forward</text>
+    <text x="576" y="266" class="label">Act</text><text x="576" y="290" class="small">Issue STOP</text>
+  </g>
+  <text x="28" y="355" font-size="16" font-weight="650">Intelligence proposes. Deterministic control enforces limits.</text>
+  <text x="28" y="377" font-size="12" fill="#515e54">Illustration of one decision, not a validated collision-avoidance system.</text>
+</svg>

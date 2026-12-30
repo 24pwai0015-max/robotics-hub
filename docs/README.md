@@ -5,3 +5,5 @@
 - [Contribution standards](../CONTRIBUTING.md)
 - [Engineering progress](../PROGRESS.md)
 - [Validation record](validation.md)
+
+- [Engineering animations](animations/README.md)

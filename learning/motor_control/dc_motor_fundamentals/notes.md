@@ -19,3 +19,9 @@ Identify exact motor and driver markings, obtain ratings and pinout documentatio
 Use the [software-only control lab](../../../simulation/motor_control/README.md) to explore ramping, reversal, communication loss and stop behavior without powering hardware. Review results as model outputs, not physical motor behavior.
 
 [Hardware inventory](../../../hardware/hardware_inventory.md)
+
+## PWM visual model
+
+![Equal-period digital signals with 25%, 50% and 75% duty cycles.](../../../docs/animations/pwm_duty_cycle.svg)
+
+Compare the on-time while the period stays the same. The visualization does not predict actual motor speed or approve a motor supply.

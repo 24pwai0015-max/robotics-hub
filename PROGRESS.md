@@ -29,6 +29,10 @@ See [battery notes](learning/electronics/battery_capacity/notes.md), [measuremen
 
 No current measurement or powered motor, driver or ESP32 integration was performed. Replace the meter's 9 V battery, repeat measurements, identify the motor and driver and confirm their ratings.
 
+## Learning visualization update
+
+Implemented three [engineering diagrams](docs/animations/README.md) and a software-only interactive Visual Lab covering current, PWM and robot decision logic. Browser-tested at desktop and mobile widths. This records a software feature, not additional student coursework, hardware measurements or a physical motor demonstration.
+
 ## Next milestone
 
 [DC motor fundamentals](learning/motor_control/dc_motor_fundamentals/notes.md): construction, terminals, shaft, direction, speed, torque, stall current, driver control, PWM and ESP32 integration. Motor experimentation remains gated by hardware verification.

@@ -4,6 +4,10 @@ An engineering workspace for robotics, electronics, embedded systems, artificial
 
 The objective is to learn physical systems from first principles, build small reproducible experiments, then integrate perception and agentic AI with bounded, independently validated control systems. The autonomous service robot remains a concept, not a delivered prototype.
 
+![Animated conceptual control loop: sensor observation, planning request, validation and a stop decision.](docs/animations/control_loop.svg)
+
+[Explore the engineering animations — LED current and PWM](docs/animations/README.md). All diagrams are conceptual, not hardware evidence.
+
 ## Current development
 
 Updated December 30, 2026.
