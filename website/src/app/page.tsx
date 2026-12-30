@@ -1,9 +1,11 @@
+import MotionTitle from "@/components/motion_title";
 import Link from 'next/link';
 import { source } from '@/data/content';
 
 export default function HomePage() {
   return (
     <>
+      <MotionTitle />
       <section className="hero">
         <div>
           <p className="eyebrow">Engineering workspace</p>
