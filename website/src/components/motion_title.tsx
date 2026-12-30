@@ -82,6 +82,7 @@ export default function MotionTitle() {
     const ctx = node.getContext('2d');
     if (!ctx) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = matchMedia("(max-width: 700px)");
     const dots = createParticles(ctx);
     const sheet = createPaper();
     let frame = 0, start = 0, touch = -Infinity, px = 0, py = 0;
@@ -90,6 +91,7 @@ export default function MotionTitle() {
       const elapsed = time-start;
       const front = -80 + elapsed*0.69;
       const force = clamp(1-(time-touch)/700);
+      const size = narrow.matches ? 3.15 : 2.3;
       ctx!.fillStyle = '#09221f';
       ctx!.fillRect(0, 0, width, height);
       for (const {x,y,seed,color} of dots) {
@@ -97,7 +99,7 @@ export default function MotionTitle() {
         const dx = x-px, dy = y-py;
         const push = force*clamp(1-(dx*dx+dy*dy)/8500)**2*2;
         ctx!.fillStyle = color;
-        ctx!.fillRect(x + dx*push - scatter*seed*140, y + dy*push + scatter*Math.sin(seed*90)*115, 2.3, 2.3);
+        ctx!.fillRect(x + dx*push - scatter*seed*140, y + dy*push + scatter*Math.sin(seed*90)*115, size, size);
       }
       if (front < width+60) burn(ctx!, sheet, front);
       if (front < width+270 || force > 0) frame = requestAnimationFrame(draw);
@@ -121,12 +123,14 @@ export default function MotionTitle() {
     node.addEventListener('pointermove', disturb);
     node.addEventListener('pointerdown', disturb);
     button.addEventListener('click', play);
+    narrow.addEventListener("change", play);
     reduced.addEventListener('change', play);
     return () => {
       cancelAnimationFrame(frame);
       node.removeEventListener('pointermove', disturb);
       node.removeEventListener('pointerdown', disturb);
       button.removeEventListener('click', play);
+      narrow.removeEventListener("change", play);
       reduced.removeEventListener('change', play);
     };
   }, []);
