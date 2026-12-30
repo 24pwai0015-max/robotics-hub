@@ -44,7 +44,7 @@ Robotics Hub</div><div class="badge">Simulation only</div></div></header>
 <div class="group"><button id="link">Drop signal</button><button id="reset">Reset</button></div>
 <div class="strip" role="status"><div id="why" class="kicker">Ready</div><p id="hint">Select Forward or run the demo. The model starts with zero output.</p></div>
 </section></div>
-<section class="panel foot"><div><h2>Event log</h2><div id="events"></div></div><div class="actions"><button id="csv">Save CSV</button><button id="brief" class="on">AI handoff ↗</button></div></section>
+<section class="panel foot"><div><h2>Event log</h2><div id="events"></div></div><div class="actions"><button id="csv">Save CSV</button><button id="brief" class="on">AI handoff →</button></div></section>
 <p class="note">The shaft marker illustrates the command. There is no motor connection, RPM reading or electrical model. All times are simulated. &nbsp;<button class="link" id="headerFile">Download C++ source</button></p>
 </main>
 <dialog id="modal"><div class="row"><h2>Continue with AI</h2><button class="smallbtn" id="close">Close</button></div>

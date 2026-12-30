@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className="skip">Skip to content</a>
         <SiteNav />
         <main id="main" className="container">{children}</main>
-        <footer><div className="footer-inner"><span>Robotics Hub · MIT License</span><a href={repository}>Source repository ↗</a></div></footer>
+        <footer><div className="footer-inner"><span>Robotics Hub · MIT License</span><a href={repository}>Source repository →</a></div></footer>
       </body>
     </html>
   );

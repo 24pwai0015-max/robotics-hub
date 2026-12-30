@@ -14,7 +14,7 @@ export default function SiteNav() {
             <Link key={path} href={path} aria-current={pathname === path ? 'page' : undefined}>{label}</Link>
           ))}
         </nav>
-        <a className="repo-link" href={repository}>GitHub ↗</a>
+        <a className="repo-link" href={repository}>GitHub →</a>
       </div>
     </header>
   );

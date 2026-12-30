@@ -33,3 +33,5 @@ New battery, meter, LED, resistor-network and motor-learning records describe th
 The pre-migration audit inspected the complete recursive remote Git tree (209 tracked files), all 134 text files, original recent commits and asset references. Seventy-one original binary blobs (educational figures and historical brief) remain byte-identical by Git SHA; embedded image/PDF lettering was not exhaustively OCR-audited. The original remote head was `8c3c64941a8bfeef5b1611aab26cd2406ccff538`. A local text snapshot was used for diffing, not to rewrite remote history; local changes on the owner's computer were not accessed.
 
 Final checks are recorded in the execution report and simulation test record.
+
+The first redesign was browser-tested, and an unsupported diagonal arrow glyph was replaced with a widely supported right arrow after visual inspection. See [validation record](validation.md).
