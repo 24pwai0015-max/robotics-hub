@@ -1,319 +1,356 @@
 @import "tailwindcss";
 
-/* ============================================
-   ROBONOVA DESIGN SYSTEM
-   Engineering Transparency & Hard-Precision Lab
-   ============================================ */
+/* =========================================================
+   ROBOTICS HUB — "HUB.OS" DESIGN SYSTEM  v2.1
+   Multi-Theme Engine: Plasma Cyan · Amber Cyber · CAD Blueprint
+   ========================================================= */
+
+@theme {
+  --color-ink: #04050a;
+  --color-ink-2: #070912;
+  --color-panel: #0a0d17;
+  --color-panel-2: #10141f;
+  --color-line: #1a2032;
+  --color-line-2: #262e45;
+  --color-fg: #e9edf7;
+  --color-mute: #9aa4bc;
+  --color-dim: #828ca8;
+  --color-cyan: #5cf2ff;
+  --color-violet: #8f7dff;
+  --color-amber: #ffb547;
+  --color-rose: #ff5c8a;
+  --color-mint: #4dffb0;
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+  --animate-ping-slow: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
+  }
+}
 
 :root {
-  /* Surfaces & Canvas — Deep Olive Lab aesthetic */
-  --bg-primary: #0c0f0a;
-  --bg-surface: #141812;
-  --bg-surface-dim: #10140e;
-  --bg-surface-bright: #364230;
-  --bg-surface-lowest: #080a07;
-  --bg-surface-low: #182015;
-  --bg-surface-container: #1e271a;
-  --bg-surface-high: #263321;
-  --bg-surface-highest: #32432c;
-
-  /* Borders & Outlines */
-  --border: #283424;
-  --outline: #8c9b85;
-  --outline-variant: #43513e;
-  --border-accent: rgba(158, 198, 68, 0.35);
-
-  /* Typography — Crisp High-Contrast White & Sage */
-  --text-primary: #ffffff;
-  --text-on-surface: #f2f5ef;
-  --text-secondary: #c5d0bf;
-  --text-tertiary: #8f9e87;
-
-  /* Accents & Pulses — Laser Olive & Crisp White */
-  --primary: #ffffff;
-  --on-primary: #0c0f0a;
-  --accent: #9ec644;
-  --accent-dim: rgba(158, 198, 68, 0.2);
-  --secondary: #b8db6e;
-  --secondary-container: #7a9c30;
-
-  /* Status Tokens */
-  --status-completed: #9ec644;
-  --status-current: #ffffff;
-  --status-upcoming: #43513e;
-
-  /* Font Families */
-  --font-montserrat: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --surface-panel-top: rgba(16, 20, 31, 0.78);
+  --surface-panel-bot: rgba(10, 13, 23, 0.78);
+  --surface-glass: rgba(6, 8, 16, 0.86);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --dot-color: rgba(255, 255, 255, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--bg-primary);
-  --color-foreground: var(--text-on-surface);
+/* ---------- Theme 2: Amber Cyber (RoboNova Stealth) ---------- */
+:root[data-theme="amber"] {
+  --color-ink: #070709;
+  --color-ink-2: #0c0b0e;
+  --color-panel: #111014;
+  --color-panel-2: #18161c;
+  --color-line: #27221c;
+  --color-line-2: #3a3126;
+  --color-fg: #f7f2e8;
+  --color-mute: #b8ad9a;
+  --color-dim: #968a78;
+  --color-cyan: #ffb000;
+  --color-violet: #ff5e3a;
+  --color-amber: #ffd866;
+  --color-rose: #ff4d6d;
+  --color-mint: #4dffb0;
 
-  --color-bg-primary: var(--bg-primary);
-  --color-surface: var(--bg-surface);
-  --color-surface-low: var(--bg-surface-low);
-  --color-surface-container: var(--bg-surface-container);
-  --color-surface-high: var(--bg-surface-high);
-
-  --color-border-default: var(--border);
-  --color-outline-variant: var(--outline-variant);
-  --color-border-accent: var(--border-accent);
-
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-tertiary: var(--text-tertiary);
-
-  --color-accent: var(--accent);
-  --color-accent-dim: var(--accent-dim);
-  --color-secondary: var(--secondary);
-
-  --color-status-completed: var(--status-completed);
-  --color-status-current: var(--status-current);
-  --color-status-upcoming: var(--status-upcoming);
-
-  --font-headline: var(--font-montserrat);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-mono);
+  --surface-panel-top: rgba(24, 21, 18, 0.82);
+  --surface-panel-bot: rgba(15, 13, 12, 0.82);
+  --surface-glass: rgba(10, 9, 10, 0.88);
+  --grid-line: rgba(255, 176, 0, 0.045);
+  --dot-color: rgba(255, 176, 0, 0.11);
 }
 
-/* ============================================
-   BASE STYLES
-   ============================================ */
+/* ---------- Theme 3: CAD Blueprint ---------- */
+:root[data-theme="blueprint"] {
+  --color-ink: #040d1e;
+  --color-ink-2: #07152e;
+  --color-panel: #0a1b3a;
+  --color-panel-2: #0f254d;
+  --color-line: #183668;
+  --color-line-2: #254e90;
+  --color-fg: #edf6ff;
+  --color-mute: #a5c4e8;
+  --color-dim: #84a9d8;
+  --color-cyan: #38bdf8;
+  --color-violet: #93c5fd;
+  --color-amber: #fbbf24;
+  --color-rose: #fb7185;
+  --color-mint: #34d399;
+
+  --surface-panel-top: rgba(13, 33, 69, 0.8);
+  --surface-panel-bot: rgba(8, 22, 48, 0.82);
+  --surface-glass: rgba(5, 16, 36, 0.9);
+  --grid-line: rgba(56, 189, 248, 0.09);
+  --dot-color: rgba(147, 197, 253, 0.16);
+}
 
 html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-primary);
+  background: var(--color-ink);
+  color-scheme: dark;
+  scroll-padding-top: 6rem;
+  transition: background-color 0.45s var(--ease-out-expo);
+}
+
+/* Keyboard accessibility & pointer affordance (UI/UX Pro Max) */
+:where(a, button, input, textarea, select, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
 }
 
 body {
-  background: var(--bg-primary);
-  color: var(--text-on-surface);
-  font-family: var(--font-inter), sans-serif;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.45s var(--ease-out-expo), color 0.45s var(--ease-out-expo);
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 2px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--outline-variant);
-}
-
-/* Selection */
 ::selection {
-  background: var(--accent-dim);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--color-cyan) 28%, transparent);
+  color: #fff;
 }
 
-/* ============================================
-   TYPOGRAPHY SPECIFICATION
-   ============================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-ink); }
+::-webkit-scrollbar-thumb { background: var(--color-line-2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-dim); }
 
-.font-headline {
-  font-family: var(--font-montserrat), sans-serif;
-}
-
-.font-mono {
-  font-family: var(--font-mono), monospace;
-}
-
-.font-sans {
-  font-family: var(--font-inter), sans-serif;
-}
-
-.heading-xl {
-  font-family: var(--font-montserrat), sans-serif;
-  font-size: clamp(2.5rem, 5.5vw, 4rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.heading-lg {
-  font-family: var(--font-montserrat), sans-serif;
-  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.heading-md {
-  font-family: var(--font-montserrat), sans-serif;
-  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.label-mono {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.1em;
-}
-
-.label-caps {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
+/* ---------- Typography helpers ---------- */
+.font-display { font-family: var(--font-display); }
 
 .eyebrow {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--color-cyan);
 }
 
-/* ============================================
-   GLASS & CONTAINER ELEVATION
-   ============================================ */
-
-.glass-card {
-  background: rgba(20, 24, 18, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 4px;
+.text-gradient {
+  background: linear-gradient(100deg, #ffffff 0%, var(--color-cyan) 48%, var(--color-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.glass-card-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.text-gradient-warm {
+  background: linear-gradient(100deg, var(--color-amber), var(--color-rose));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.glass-card-hover:hover {
-  border-color: rgba(158, 198, 68, 0.45);
-  box-shadow: 0 0 20px rgba(158, 198, 68, 0.12);
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-fg) 22%, transparent);
 }
 
-/* ============================================
-   ENGINEERING LINES & GRID PATTERNS
-   ============================================ */
+/* ---------- Layout ---------- */
+.shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+}
 
-.engineering-line {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--border) 15%,
-    rgba(158, 198, 68, 0.4) 50%,
-    var(--border) 85%,
-    transparent 100%
+.section {
+  padding-block: clamp(5rem, 11vw, 9rem);
+  position: relative;
+}
+
+/* ---------- Surfaces ---------- */
+.panel {
+  background: linear-gradient(180deg, var(--surface-panel-top), var(--surface-panel-bot));
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.35s ease, background 0.45s ease;
+}
+
+.glass {
+  background: var(--surface-glass);
+  border: 1px solid color-mix(in srgb, var(--color-fg) 12%, transparent);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+/* spotlight that follows the mouse (vars set from JS) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-cyan) 12%, transparent), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+  pointer-events: none;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-cyan) 58%, transparent),
+    color-mix(in srgb, var(--color-violet) 26%, transparent) 40%,
+    transparent 70%
   );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
 }
+.spotlight:hover::before,
+.spotlight:hover::after { opacity: 1; }
 
-.engineering-line-vertical {
-  width: 1px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--border) 15%,
-    rgba(158, 198, 68, 0.4) 50%,
-    var(--border) 85%,
-    transparent 100%
-  );
-}
-
-.grid-pattern {
+/* ---------- Backgrounds ---------- */
+.bg-grid {
   background-image:
-    linear-gradient(rgba(40, 52, 36, 0.45) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(40, 52, 36, 0.45) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.bg-dots {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.mask-radial {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+.mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
-.grid-pattern-fine {
-  background-image:
-    linear-gradient(rgba(40, 52, 36, 0.3) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(40, 52, 36, 0.3) 1px, transparent 1px);
-  background-size: 16px 16px;
+/* film grain */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
 }
 
-.grid-fade {
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+/* scanline sweep for HUD panels */
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+.scanline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40%;
+  top: -40%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-cyan) 7%, transparent), transparent);
+  animation: scan 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  to { top: 110%; }
 }
 
-/* ============================================
-   SECTION SPACING & RHYTHM (4px multiples)
-   ============================================ */
-
-.section-padding {
-  padding-top: clamp(4rem, 8vw, 7.5rem);
-  padding-bottom: clamp(4rem, 8vw, 7.5rem);
+/* flowing dashed lines in SVG diagrams */
+.flow-dash {
+  stroke-dasharray: 6 10;
+  animation: flow 1.4s linear infinite;
+}
+@keyframes flow {
+  to { stroke-dashoffset: -32; }
 }
 
-.container-width {
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: clamp(1rem, 4vw, 2rem);
-  padding-right: clamp(1rem, 4vw, 2rem);
+/* inputs */
+.field {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  padding: 1.35rem 1rem 0.6rem;
+  color: var(--color-fg);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.field:focus {
+  border-color: color-mix(in srgb, var(--color-cyan) 65%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-cyan) 10%, transparent);
+  background: color-mix(in srgb, var(--color-cyan) 3%, transparent);
 }
 
-/* ============================================
-   CUSTOM ANIMATIONS
-   ============================================ */
+/* custom range slider for simulations */
+input[type="range"].hub-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-line-2);
+  outline: none;
+}
+input[type="range"].hub-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-cyan);
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-cyan) 70%, transparent);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+input[type="range"].hub-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
 
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 4px var(--accent), 0 0 8px var(--accent-dim);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
-  50% {
-    opacity: 0.6;
-    box-shadow: 0 0 8px var(--accent), 0 0 16px var(--accent-dim);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-slide-up {
-  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
 }

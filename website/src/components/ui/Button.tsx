@@ -1,45 +1,48 @@
-import React from "react";
 import Link from "next/link";
+import { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost";
-  size?: "sm" | "md" | "lg";
-  href?: string;
-}
+type Props = {
+  href: string;
+  children: ReactNode;
+  variant?: "primary" | "ghost";
+  className?: string;
+  external?: boolean;
+};
 
-export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", href, children, ...props }, ref) => {
-    const baseStyles = "inline-flex items-center justify-center rounded-[4px] uppercase tracking-wider font-mono font-semibold transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-[#9ec644] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer";
-    
-    const variants = {
-      primary: "bg-[#ffffff] text-[#0c0f0a] hover:bg-[#f0f4ea] hover:shadow-[0_0_16px_rgba(255,255,255,0.4)] active:bg-[#dbe4d0] border border-white/30 shadow-[0_1px_3px_rgba(0,0,0,0.5)]",
-      secondary: "bg-transparent border border-[#283424] text-[#ffffff] hover:border-[#9ec644] hover:text-[#9ec644] hover:bg-[#9ec644]/10",
-      ghost: "bg-transparent text-[#c5d0bf] hover:bg-[#182015] hover:text-[#ffffff] border border-transparent",
-    };
-
-    const sizes = {
-      sm: "h-8 px-3 text-xs",
-      md: "h-10 px-5 text-xs",
-      lg: "h-12 px-7 text-sm",
-    };
-
-    const classes = cn(baseStyles, variants[variant], sizes[size], className);
-
-    if (href) {
-      return (
-        <Link href={href} className={classes} ref={ref as React.ForwardedRef<HTMLAnchorElement>}>
-          {children}
-        </Link>
-      );
-    }
-
+export function Button({ href, children, variant = "primary", className, external }: Props) {
+  const base =
+    "group relative inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-tight transition-all duration-500 overflow-hidden";
+  const styles =
+    variant === "primary"
+      ? "bg-fg text-ink hover:shadow-[0_0_40px_rgba(92,242,255,0.45)]"
+      : "border border-line-2 text-fg hover:border-cyan/50 bg-white/[0.02]";
+  const content = (
+    <>
+      {variant === "primary" && (
+        <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-cyan via-[#a9f8ff] to-violet transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0" />
+      )}
+      <span className="relative">{children}</span>
+      <span
+        className={cn(
+          "relative grid h-7 w-7 place-items-center rounded-full transition-transform duration-500 group-hover:rotate-45",
+          variant === "primary" ? "bg-ink text-fg" : "bg-white/5 text-cyan"
+        )}
+      >
+        <ArrowUpRight size={14} />
+      </span>
+    </>
+  );
+  if (external)
     return (
-      <button className={classes} ref={ref as React.ForwardedRef<HTMLButtonElement>} {...props}>
-        {children}
-      </button>
+      <a href={href} target="_blank" rel="noreferrer" className={cn(base, styles, className)}>
+        {content}
+      </a>
     );
-  }
-);
-
-Button.displayName = "Button";
+  return (
+    <Link href={href} className={cn(base, styles, className)}>
+      {content}
+    </Link>
+  );
+}

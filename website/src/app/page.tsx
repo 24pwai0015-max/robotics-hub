@@ -1,58 +1,32 @@
-import { HeroSection } from '@/components/home/HeroSection';
-import { CurrentStatus } from '@/components/home/CurrentStatus';
-import { WhatIsRoboNova } from '@/components/home/WhatIsRoboNova';
-import { VisionSection } from '@/components/home/VisionSection';
-import { ProgressSection } from '@/components/home/ProgressSection';
-import { TechStackSection } from '@/components/home/TechStackSection';
-import { LatestDevelopment } from '@/components/home/LatestDevelopment';
-import { RoadmapPreview } from '@/components/home/RoadmapPreview';
-import { FollowTheBuild } from '@/components/home/FollowTheBuild';
-import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import Hero from "@/components/home/Hero";
+import Manifesto from "@/components/home/Manifesto";
+import TwoTracks from "@/components/home/TwoTracks";
+import SenseThinkAct from "@/components/home/SenseThinkAct";
+import ModulesBento from "@/components/home/ModulesBento";
+import Milestones from "@/components/home/Milestones";
+import FinalCTA from "@/components/home/FinalCTA";
+import { Marquee } from "@/components/ui/motion";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="flex flex-col min-h-screen">
-      <HeroSection />
-      
-      <div className="engineering-line"></div>
-      <ScrollReveal>
-        <CurrentStatus />
-      </ScrollReveal>
-      
-      <div className="engineering-line"></div>
-      <ScrollReveal>
-        <WhatIsRoboNova />
-      </ScrollReveal>
-      
-      <div className="engineering-line"></div>
-      <ScrollReveal>
-        <VisionSection />
-      </ScrollReveal>
-      
-      <div className="engineering-line"></div>
-      <ScrollReveal>
-        <LatestDevelopment />
-      </ScrollReveal>
-      
-      <div className="engineering-line"></div>
-      <ScrollReveal>
-        <ProgressSection />
-      </ScrollReveal>
-      
-      <div className="engineering-line"></div>
-      <ScrollReveal>
-        <TechStackSection />
-      </ScrollReveal>
-      
-      <div className="engineering-line"></div>
-      <ScrollReveal>
-        <RoadmapPreview />
-      </ScrollReveal>
-      
-      <div className="engineering-line"></div>
-      <ScrollReveal>
-        <FollowTheBuild />
-      </ScrollReveal>
-    </main>
+    <>
+      <Hero />
+      <div className="border-y border-line bg-ink-2 py-5">
+        <Marquee speed={45}>
+          {["Electronics", "Arduino", "Raspberry Pi", "Computer Vision", "ROS2", "LLM Reasoning", "Voice", "Memory", "Autonomy"].map((w) => (
+            <span key={w} className="flex items-center gap-12 font-display text-2xl text-mute">
+              {w}
+              <span className="text-cyan">✦</span>
+            </span>
+          ))}
+        </Marquee>
+      </div>
+      <Manifesto />
+      <TwoTracks />
+      <SenseThinkAct />
+      <ModulesBento />
+      <Milestones />
+      <FinalCTA />
+    </>
   );
 }

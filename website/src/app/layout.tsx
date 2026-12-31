@@ -1,39 +1,61 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { ReactNode } from "react";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { SmoothMouseFlow } from "@/components/ui/SmoothMouseFlow";
-import { PageTransition } from "@/components/layout/PageTransition";
-import { ReactNode } from "react";
+import CommandPalette from "@/components/layout/CommandPalette";
+import BootLoader from "@/components/layout/BootLoader";
+import Cursor from "@/components/layout/Cursor";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "RoboNova — Building Intelligent Machines",
-  description: "A professional futuristic robotics and AI R&D laboratory.",
+  title: {
+    default: "Robotics Hub — Building a robot that thinks",
+    template: "%s · Robotics Hub",
+  },
+  description:
+    "Robotics Hub is an open R&D lab documenting the two-year build of RoboNova — a personal AI robot with an LLM brain and a sensor-equipped body.",
 };
+
+const THEME_INIT = `try{var t=localStorage.getItem('hub-theme');if(t==='amber'||t==='blueprint'||t==='plasma'){document.documentElement.dataset.theme=t;}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className="dark h-full"
-      style={{ colorScheme: "dark" }}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
+      suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
-      <body className="min-h-screen bg-[#0c0f0a] text-[#f2f5ef] antialiased flex flex-col font-sans relative selection:bg-[#9ec644]/20 selection:text-[#ffffff]">
-        <SmoothMouseFlow />
+      <body className="noise min-h-full flex flex-col">
+        <BootLoader />
+        <Cursor />
         <Navbar />
-        <main className="flex-grow pt-16 relative z-10">
-          <PageTransition>
-            {children}
-          </PageTransition>
-        </main>
+        <CommandPalette />
+        <main className="relative z-10 flex-1">{children}</main>
         <Footer />
       </body>
     </html>
