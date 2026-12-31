@@ -1,0 +1,17 @@
+PASS  Neutral start
+PASS  Bounded ramp and precise target
+PASS  Normal ramp to zero
+PASS  Reversal waits 300 simulated ms at zero
+PASS  Neutral command cannot bypass reverse hold
+PASS  No acceleration during brief signal loss
+PASS  Tenth missing heartbeat cuts output
+PASS  Restoring link cannot restart motion
+PASS  Reset requires connection and neutral input
+PASS  Stop takes priority and latches
+PASS  Invalid commands latch a fault
+PASS  Missing signal cannot initiate motion
+PASS  Stop and reset retain reverse protection
+PASS  All 40,401 integer target transitions converge within limits
+PASS  JavaScript and C++ states agree at all 10096 steps
+PASS  Forward, reversal delay, timeout, recovery and neutral reset
+PASS  Saved CSV matches a fresh simulation

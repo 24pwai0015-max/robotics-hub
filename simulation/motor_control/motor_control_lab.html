@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Motor control lab</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#171b1e;--card:#20262b;--stroke:#39434b;--muted:#9fb2c4;--clear:#e9f1f7;--cyan:#6ae4dc;--red:#ff8b79;--orange:#f3be73;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}body{background:var(--bg);color:var(--clear);font:15px/1.45 Arial,Helvetica,sans-serif;margin:0}button,input,textarea{font:inherit}button{min-height:44px;border:1px solid #34495c;color:var(--clear);background:#2a3238;cursor:pointer;border-radius:8px;padding:10px 15px;font-weight:600;font-size:14px;transition:background .15s;touch-action:manipulation}button:hover:enabled{border-color:var(--cyan);background:#39434b}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #faf0c1;outline-offset:3px}button:disabled{opacity:.46;cursor:default}.wrap{max-width:1150px;width:92%;margin:auto}header{border-bottom:1px solid var(--stroke)}header .wrap,.h,.row,.badge,.brand,.legend{display:flex;align-items:center}header .wrap,.h,.row{justify-content:space-between;gap:12px}header .wrap{height:64px}.brand{font-size:19px;letter-spacing:-.7px;font-weight:700;gap:11px}.brand small{display:inline-block;border-left:1px solid #405162;padding-left:13px;color:var(--muted);font:12px var(--mono);letter-spacing:1.1px}.tag,.kicker,.badge,.minor{font:600 11px/1.5 var(--mono);letter-spacing:1.4px;text-transform:uppercase}.badge{gap:8px;color:var(--cyan);letter-spacing:1px}.badge:before,.dot:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%}.dot:before{margin-right:7px}.h{margin:29px 0 22px}.kicker{color:var(--cyan)}h1,h2,p{margin:0}h1{font-size:clamp(32px,4.2vw,46px);line-height:1.15;letter-spacing:-1.7px;margin:5px 0 6px}p{color:var(--muted);font-size:14px}.primary,.primary:hover:enabled{background:var(--cyan);color:#042726;border-color:var(--cyan);white-space:nowrap;padding:13px 22px}.primary:hover:enabled{background:#9cfff3}.primary svg{vertical-align:-2px;margin-right:7px}.grid{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(315px,1fr);gap:18px}.panel,dialog{background:var(--card);border:1px solid var(--stroke);border-radius:15px;overflow:hidden}h2{font-size:18px;letter-spacing:-.4px}.panel{min-width:0}.stage{display:flex;flex-direction:column;position:relative}.scene{position:relative;flex:auto;display:flex;align-items:center;background:#20262b;min-height:280px}.scene>svg{display:block;width:100%;height:auto;max-height:360px}.over{position:absolute;top:21px;left:23px;right:23px;align-items:start}.tag,.minor{color:var(--muted)}.big{font:600 34px/1.2 var(--mono);color:var(--cyan);letter-spacing:-1.5px}.pill{padding:5px 11px;display:inline-block;font:600 12px var(--mono);letter-spacing:.2px;border:1px solid #6996a05e;background:#263439;color:var(--cyan);border-radius:20px}.alert{color:var(--red)!important}.plot{border-top:1px solid var(--stroke);padding:17px 22px 13px}.legend{font:12px var(--mono);color:var(--muted);gap:14px;flex-wrap:wrap}.legend i{display:inline-block;width:16px;margin:0 6px 3px 0;border-bottom:2px solid var(--cyan)}.legend i.ref{border-bottom:2px dashed var(--orange)}#graph{display:block;height:100px;width:100%;margin-top:6px}.control{padding:22px;display:flex;flex-direction:column;gap:17px}.group{display:grid;grid-template-columns:1fr 1fr;gap:9px}.sep{border-top:1px solid var(--stroke);padding-top:16px}.set{font:600 21px var(--mono);color:var(--clear)}input[type=range]{width:100%;accent-color:var(--cyan);margin:10px 0 0;cursor:pointer}.range .row:last-child,.mono{font:12px var(--mono);color:var(--muted)}.range label{font-size:14px}.on,.on:hover:enabled{color:var(--cyan);background:#143537;border-color:#428b89}.stop{background:#362529;color:#ffab9e;border-color:#724042}.stop:hover:enabled{background:#522c30;border-color:var(--red)}.signal{font:13px var(--mono);color:var(--cyan)}.strip{margin-top:auto;background:#0b141e;padding:13px 15px;border:1px solid #203443;border-radius:9px;min-height:87px}.strip p{line-height:1.5;margin-top:4px;font-size:13px;color:#bccedf}.foot{margin:18px 0 14px;padding:19px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}#events{display:grid;gap:5px;margin-top:12px}.entry{display:grid;grid-template-columns:76px 1fr;gap:9px;font-size:13px;color:#cedde6}.entry time{font:12px/1.65 var(--mono);color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap}.note{font-size:12px;margin:0 1px 24px;line-height:1.6}.quiet{color:var(--muted);font:13px var(--mono)}.link{font:inherit;color:var(--cyan);padding:0;min-height:0;background:none;border:0;text-decoration:underline;text-underline-offset:3px}dialog{width:min(570px,93%);color:var(--clear);padding:23px;max-height:90vh;overflow:auto}dialog::backdrop{background:#01070cbb}textarea{resize:vertical;display:block;background:var(--bg);width:100%;height:290px;border:1px solid #34485b;color:#e5effb;font:13px/1.5 var(--mono);padding:15px;border-radius:8px;margin:15px 0}dialog p{margin:8px 0}.smallbtn{min-height:38px;padding:8px 12px}#copyStatus{color:var(--cyan)}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:13px}.foot{grid-template-columns:1fr}.control{gap:14px}.stage{display:contents}.scene{border-radius:14px;border:1px solid var(--stroke);min-height:0}.plot{order:3;border-radius:14px;border:1px solid var(--stroke);background:var(--card)}.scene>svg{max-height:315px}.h{margin:22px 0 17px}.control,.plot,.foot{padding:17px}.strip{min-height:0}.actions button{flex:1}.foot{margin-top:13px}.stage{border:none}.brand small{display:none}}
+@media(max-width:550px){header .wrap{height:54px}.brand{font-size:18px}.badge{font-size:10px;letter-spacing:.6px}.h{display:grid;grid-template-columns:1fr auto;gap:6px}.h .intro{display:contents}.kicker,.intro p{grid-column:1/-1}.intro p{font-size:13px;grid-row:3}.h h1{font-size:clamp(24px,6.8vw,32px);letter-spacing:-.9px;margin:2px 0}.h button{grid-area:2/2;font-size:13px;padding:10px;min-height:40px}.over{top:12px;left:14px;right:14px}.big{font-size:23px}.tag{font-size:10px}.pill{font-size:11px;padding:4px 8px}button{font-size:13px;padding:10px 8px}.scene svg{margin-top:20px}.legend{font-size:10px;gap:8px}.mono{font-size:11px}.control{gap:12px}.sep{padding-top:13px}.scene .callout{font-size:17px;letter-spacing:0}.entry{grid-template-columns:60px 1fr}.intro p{margin-top:1px}h2{font-size:17px}.h .primary svg{margin-right:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<header><div class="wrap"><div class="brand">
+Robotics Hub</div><div class="badge">Simulation only</div></div></header>
+<main class="wrap">
+<div class="h"><div class="intro"><div class="kicker">Software model</div><h1>Motor control</h1><p>Try a reversal, then see what happens when the signal drops.</p></div>
+<button id="demo" class="primary"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>Run demo</button></div>
+<div class="grid">
+<div class="panel stage">
+<div class="scene">
+<svg viewBox="0 0 680 330" role="img" aria-labelledby="drawingTitle"><title id="drawingTitle">A conceptual DC motor. The shaft marker follows the signed output command.</title>
+<g stroke="#aab7bf" stroke-width="3" fill="none">
+<rect x="240" y="95" width="250" height="140" rx="8" fill="#30373d"/>
+<path d="M240 165H150" stroke-width="12"/>
+<path d="M490 131h55M490 199h55" stroke-width="6"/>
+<circle cx="545" cy="131" r="5" fill="#aab7bf"/><circle cx="545" cy="199" r="5" fill="#aab7bf"/>
+<circle cx="150" cy="165" r="40" stroke="#6ae4dc"/>
+<g transform="translate(150 165)"><g id="marker"><path d="M0 0V-32" stroke="#6ae4dc" stroke-width="5" stroke-linecap="round"/><circle r="4" fill="#6ae4dc"/></g></g>
+</g>
+<g fill="#d0d7dc" font-size="17" font-family="monospace"><text x="150" y="235" text-anchor="middle">SHAFT</text><text x="365" y="172" text-anchor="middle">DC MOTOR</text><text x="560" y="170">TERMINALS</text></g>
+</svg>
+<div class="over row"><div><div class="tag">Output</div><div id="out" class="big">0%</div></div><span id="state" class="pill">Idle</span></div>
+</div>
+<div class="plot"><div class="row"><div class="legend"><span><i></i>Output</span><span><i class="ref"></i>Requested</span></div><span class="mono">Last 8 s</span></div>
+<canvas id="graph" role="img" aria-label="Signed command history for the last eight seconds"></canvas></div>
+</div>
+<section class="panel control" aria-label="Motor controls">
+<div class="row"><h2>Manual control</h2><span id="clock" class="quiet">0.00 s</span></div>
+<div class="range"><div class="row"><label for="level">Command level</label><output class="set" id="set" for="level">60%</output></div>
+<input type="range" min="5" max="100" value="60" step="5" id="level"><div class="row"><span>5%</span><span>100%</span></div></div>
+<div class="group"><button id="back" aria-pressed="false">← Reverse</button><button id="go" aria-pressed="false">Forward →</button>
+<button id="idle">Ramp to zero</button><button class="stop" id="stop">■ Stop</button></div>
+<div class="row sep"><span>Command link</span><span class="signal dot" id="signal">Connected</span></div>
+<div class="group"><button id="link">Drop signal</button><button id="reset">Reset</button></div>
+<div class="strip" role="status"><div id="why" class="kicker">Ready</div><p id="hint">Select Forward or run the demo. The model starts with zero output.</p></div>
+</section></div>
+<section class="panel foot"><div><h2>Event log</h2><div id="events"></div></div><div class="actions"><button id="csv">Save CSV</button><button id="brief" class="on">AI handoff →</button></div></section>
+<p class="note">The shaft marker illustrates the command. There is no motor connection, RPM reading or electrical model. All times are simulated. &nbsp;<button class="link" id="headerFile">Download C++ source</button></p>
+</main>
+<dialog id="modal"><div class="row"><h2>Continue with AI</h2><button class="smallbtn" id="close">Close</button></div>
+<p>Paste this snapshot into your next Robotics Hub session. Add your component details when available.</p><textarea aria-label="AI handoff text" readonly id="prompt"></textarea><div class="row"><button class="on" id="copy">Copy brief</button><span class="mono" id="copyStatus"></span></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const source="#pragma once\n\n// Motor control lab. A host simulation of command logic, with no hardware I/O.\n// Each call represents one simulated 50 ms tick. All timings and duty values\n// are illustrative. The output is a signed request, not a speed measurement.\nnamespace robotics_hub {\nstruct Motion {\n  int target = 0;\n  int output = 0;\n  int missing = 0;\n  int fault = 0;      // 0 clear, 1 stop, 2 link loss, 3 invalid request\n  int lastSign = 0;\n  int quiet = 0;      // complete zero-output intervals, capped at 6\n};\n\n// The caller discards pending commands on a stop, fault or reset.\n// A reset must arrive with a valid link and a neutral request.\n// BEGIN SHARED RULES\ninline void step(Motion& s, int request, bool heartbeat, bool stop, bool reset) {\n  if (heartbeat) s.missing = 0;\n  else if (s.missing < 10) s.missing += 1;\n\n  if (stop) s.fault = 1;\n  else if (s.fault == 0 && s.missing >= 10) s.fault = 2;\n  else if (s.fault == 0 && heartbeat && (request < -100 || request > 100)) s.fault = 3;\n  else if (reset && heartbeat && request == 0) s.fault = 0;\n\n  if (s.fault != 0 || reset) {\n    s.target = 0;\n    s.output = 0;\n    s.quiet = 0;\n    return;\n  }\n\n  if (heartbeat) s.target = request;\n  if (s.output == 0 && s.quiet < 6) s.quiet += 1;\n  int goal = s.target;\n  if (goal * s.lastSign < 0 && (s.output != 0 || s.quiet < 6)) goal = 0;\n  // During a missing heartbeat, allow deceleration but never start or speed up.\n  if (!heartbeat) {\n    if (s.output == 0 || s.output * goal < 0) goal = 0;\n    else if (s.output > 0 && goal > s.output) goal = s.output;\n    else if (s.output < 0 && goal < s.output) goal = s.output;\n  }\n  if (goal > s.output + 5) s.output += 5;\n  else if (goal < s.output - 5) s.output -= 5;\n  else s.output = goal;\n  if (s.output != 0) {\n    s.lastSign = s.output > 0 ? 1 : -1;\n    s.quiet = 0;\n  }\n}\n// END SHARED RULES\n}  // namespace robotics_hub\n";
+const fresh=()=>({"target": 0, "output": 0, "missing": 0, "fault": 0, "lastSign": 0, "quiet": 0});
+function step(s,request,heartbeat,stop,reset) {
+  if (heartbeat) s.missing = 0;
+  else if (s.missing < 10) s.missing += 1;
+
+  if (stop) s.fault = 1;
+  else if (s.fault == 0 && s.missing >= 10) s.fault = 2;
+  else if (s.fault == 0 && heartbeat && (request < -100 || request > 100)) s.fault = 3;
+  else if (reset && heartbeat && request == 0) s.fault = 0;
+
+  if (s.fault != 0 || reset) {
+    s.target = 0;
+    s.output = 0;
+    s.quiet = 0;
+    return;
+  }
+
+  if (heartbeat) s.target = request;
+  if (s.output == 0 && s.quiet < 6) s.quiet += 1;
+  let goal = s.target;
+  if (goal * s.lastSign < 0 && (s.output != 0 || s.quiet < 6)) goal = 0;
+  // During a missing heartbeat, allow deceleration but never start or speed up.
+  if (!heartbeat) {
+    if (s.output == 0 || s.output * goal < 0) goal = 0;
+    else if (s.output > 0 && goal > s.output) goal = s.output;
+    else if (s.output < 0 && goal < s.output) goal = s.output;
+  }
+  if (goal > s.output + 5) s.output += 5;
+  else if (goal < s.output - 5) s.output -= 5;
+  else s.output = goal;
+  if (s.output != 0) {
+    s.lastSign = s.output > 0 ? 1 : -1;
+    s.quiet = 0;
+  }
+}
+
+let s=fresh(), n=0,dir=0,duty=60,linked=true,auto=false,running=false,angle=0,last=0;
+let rows=[], events=[], state='Idle', signalCount=0;
+const labels=['Clear','Stop latched','Link timeout','Invalid input'];
+const fields='sim_ms,request_pct,accepted_pct,output_pct,link,missing_ticks,stop,reset,fault';
+const format=x=>(x>0?'+':'')+x+'%';
+function log(text){
+  events.push({t:(n/20).toFixed(2),text});
+  if(events.length>100) events.shift();
+  $('events').replaceChildren();
+  for (const e of events.slice(-3).reverse()){
+    const item=document.createElement('div'), t=document.createElement('time'), note=document.createElement('span');
+    item.className='entry'; t.textContent=e.t+' s'; note.textContent=e.text;
+    item.append(t,note); $('events').append(item);
+  }
+}
+function plot(){
+  let c=$('graph'), w=c.clientWidth,h=c.clientHeight;
+  if(!w||!h)return;
+  const dp=window.devicePixelRatio||1;
+  c.width=Math.round(w*dp); c.height=Math.round(h*dp);
+  let g=c.getContext('2d'); g.scale(dp,dp);
+  g.font='11px monospace'; g.textBaseline='middle';g.fillStyle='#9bb2c4';
+  let l=41,r=w-3,Y=z=>h/2-z*(h-22)/200,X=i=>r-((r-l)/160)*i;
+  for(const z of [-100,0,100]){
+    g.fillText(z>0?'+100%':z+'%',0,Y(z));g.strokeStyle=z==0?'#466176':'#273c4d';
+    g.beginPath();g.moveTo(l,Y(z));g.lineTo(r,Y(z));g.stroke()
+  }
+  g.strokeStyle='#213345';for(let i=0;i<=160;i+=20){g.beginPath();g.moveTo(X(i),Y(-100));g.lineTo(X(i),Y(100));g.stroke()}
+  for (const i of [1,3]){
+    g.strokeStyle=i==1?'#f3be73':'#6ae4dc';g.lineWidth=i==1?1.7:2.25;g.setLineDash(i==1?[5,4]:[]);
+    g.beginPath();let prev=0;
+    for(let j=160;j>=0;j--){let row=rows[rows.length-1-j],val=row?row[i]:0;
+      if(j===160)g.moveTo(X(j),Y(val));else{g.lineTo(X(j),Y(prev));g.lineTo(X(j),Y(val))}prev=val;}
+    g.stroke();
+  }
+  g.beginPath();g.fillStyle='#6ae4dc';g.arc(r,Y(s.output),3,0,Math.PI*2);g.fill()
+}
+function motionStatus(){
+  if(s.fault)return labels[s.fault];
+  if(!linked)return 'Signal missing';
+  if(s.target*s.lastSign<0&&s.output===0)return 'Reversal hold';
+  if(s.output===0&&s.target===0)return 'Idle';
+  if(s.output!==s.target)return Math.abs(s.target)>Math.abs(s.output)&&s.target*s.output>=0?'Ramping up':'Slowing';
+  return s.output>0?'Forward':'Reverse';
+}
+function paint(){
+  let mode=motionStatus();
+  $('csv').disabled=!rows.length;
+  if(mode!==state){log(mode+(mode==='Reversal hold'?' · zero command for 300 ms':''));state=mode}
+  $('clock').textContent=(n/20).toFixed(2)+' s';$('out').textContent=format(s.output);
+  $('set').textContent=duty+'%';$('level').value=duty;
+  $('state').textContent=mode;$('state').classList.toggle('alert',!!s.fault);
+  $('signal').textContent=linked?'Connected':'Offline';$('signal').classList.toggle('alert',!linked);
+  $('link').textContent=linked?'Drop signal':'Restore link';
+  for(let id of ['go','back','level','idle']) $(id).disabled=auto||!linked||!!s.fault;
+  $('demo').disabled=auto;$('link').disabled=auto;$('reset').disabled=!linked;
+  $('demo').innerHTML=auto?'Running…':'<svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 1L15 8 3 15Z" fill="currentColor"/></svg>Run demo';
+  for (const [id,d] of [['go',1],['back',-1]]){
+    $(id).classList.toggle('on',dir===d);
+    $(id).setAttribute('aria-pressed',String(dir===d));
+  }
+  let info=['Ready','Select Forward or run the demo. The model starts with zero output.'];
+  if(s.fault)info=[mode,linked?'The command stays at zero. Select Reset, then choose a new direction.':'The command is zero. Restore the link, press Reset, then choose a new direction.'];
+  else if(!linked)info=['Signal missing',s.missing+' of 10 missed updates. The output cuts to zero on the tenth miss.'];
+  else if(s.target*s.lastSign<0)info=['Changing direction','The command ramps down and stays at zero for 300 ms before reversing.'];
+  else if(dir!==0)info=[auto?'Demo in progress':'Command active','Requested '+format(dir*duty)+'. The output changes by up to 5 percentage points every 50 ms.'];
+  else if(s.output!==0)info=['Slowing down','The command is approaching zero gradually. Stop sets it to zero immediately.'];
+  else if(n>0)info=['Neutral','Output is zero. Select a direction to start another trial.'];
+  if($('why').textContent!==info[0])$('why').textContent=info[0];
+  if($('hint').textContent!==info[1])$('hint').textContent=info[1];
+  $('why').classList.toggle('alert',!!s.fault);
+  $('marker').setAttribute('transform','rotate('+(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : angle)+')');
+  plot();
+}
+function demoAction(tick){
+  const milestones={1:'Forward requested at 60%',35:'Reverse requested at 60%',85:'Heartbeat interrupted'};
+  return {dir:tick<35?1:-1,linked:tick<85,message:milestones[tick]};
+}
+function sample(stop=false,reset=false){
+  n++;
+  if(auto){
+    const action=demoAction(n);
+    dir=action.dir;linked=action.linked;
+    if(action.message)log(action.message);
+  }
+  const request=dir*duty,prev=s.fault;
+  step(s,request,linked,stop,reset);
+  angle=(angle+s.output*.22)%360;
+  rows.push([50*n,request,s.target,s.output,+linked,s.missing,+stop,+reset,s.fault]);
+  if(rows.length>6000)rows.shift();
+  if(s.fault){dir=0;auto=false;running=false}
+  else if(!auto&&!dir&&!s.output&&linked)running=false;
+  if(!prev&&s.fault===2)signalCount++;
+  paint();
+}
+function start(){if(!running){running=true;last=performance.now()}}
+function pick(d){dir=d;log(d===0?'Neutral requested':(d>0?'Forward':'Reverse')+' requested at '+duty+'%');start();paint()}
+$('go').onclick=()=>pick(1);$('back').onclick=()=>pick(-1);$('idle').onclick=()=>pick(0);
+$('level').oninput=e=>{duty=Number(e.target.value);paint()};
+$('level').onchange=()=>log('Command level set to '+duty+'%');
+$('demo').onclick=()=>{
+  n=0;s=fresh();rows=[];events=[];angle=0;state='Idle';linked=true;dir=0;duty=60;auto=true;running=false;signalCount=0;
+  log('New demo started');start();paint();
+};
+$('stop').onclick=()=>{auto=false;dir=0;log('Stop pressed');sample(true,false)};
+$('reset').onclick=()=>{if(!linked)return;auto=false;dir=0;running=false;log('Reset to neutral');sample(false,true)};
+$('link').onclick=()=>{linked=!linked;log(linked?'Link restored':'Heartbeat interrupted');start();sample()};
+document.addEventListener('visibilitychange',()=>last=performance.now());
+function frame(t){
+  if(running&&!document.hidden){
+    if(t-last>250)last=t-50;
+    while(t-last>=50&&running){last+=50;sample()}
+  }
+  requestAnimationFrame(frame)
+}
+function save(name,text,type){
+  const file=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');
+  a.href=file;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(file),8000);
+}
+$('headerFile').onclick=()=>save('motion.h',source,'text/plain');
+$('csv').onclick=()=>save('motor_control_simulation.csv',fields+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n','text/csv');
+$('brief').onclick=()=>{
+  const snap=['Robotics Hub / Motor control lab','Help me continue my single-motor prototype. I have an ESP32, a candidate MX1508-style driver, and one DC motor. Exact ratings and pin mappings are unconfirmed.','',
+  'SIMULATION ONLY. No hardware has been tested here.','At '+(n/20).toFixed(2)+' simulated seconds, the command output is '+format(s.output)+', the link is '+(linked?'connected':'offline')+' and the state is '+motionStatus()+'.',
+  'Link timeouts in this run = '+signalCount+'. One tick = 50 ms. A timeout follows 10 misses. A direction change needs 300 ms at zero. These are software assumptions.','',
+  ...events.slice(-12).map(e=>e.t+' s  '+e.text),'',
+  'Explain the latest transition in two sentences. Identify the next uncertain assumption and propose one software test for it. Separate observations from predictions. Before suggesting a hardware interface, check the exact board and module markings, motor ratings and power source against manufacturer documentation. Ask for any missing evidence. Do not claim the shaft physically stopped or infer RPM from this simulation.'];
+  $('prompt').value=snap.join('\n');$('copyStatus').textContent='';$('modal').showModal()
+};
+$('close').onclick=()=>$('modal').close();
+$('copy').onclick=async()=>{const f=$('prompt');f.focus();f.select();
+  try{await navigator.clipboard.writeText(f.value);$('copyStatus').textContent='Copied'}
+  catch(e){let ok=false;try{ok=document.execCommand('copy')}catch{}$('copyStatus').textContent=ok?'Copied':'Select and copy the text above'}
+};
+window.addEventListener('resize',plot);log('Controller initialized at zero');
+paint();requestAnimationFrame(frame);
+</script></html>

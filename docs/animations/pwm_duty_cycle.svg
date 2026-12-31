@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title desc">
+  <title id="title">Pulse-width modulation compares three duty cycles</title>
+  <desc id="desc">Three digital waveforms have the same period. On-time is 25 percent, 50 percent, and 75 percent. A time cursor moves across two cycles. Duty is not a measured motor speed.</desc>
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#202821}
+    .wave{stroke:#286045;stroke-width:3.5;fill:none;stroke-linejoin:round}
+    .timing{stroke:#cbd4cd;stroke-dasharray:5 5;stroke-width:1.5}
+    .cursor{animation:scan 4.8s linear 1 both}
+    @keyframes scan{from{transform:translateX(0)}to{transform:translateX(472px)}}
+    @media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+  </style>
+  <rect x=".5" y=".5" width="719" height="339" rx="12" fill="#f6f7f5" stroke="#d5dcd5"/>
+  <text x="26" y="39" font-size="23" font-weight="700">PWM changes on-time, not the period</text>
+  <text x="26" y="63" font-size="15" fill="#515e54">Normalized digital signal · two cycles · software illustration</text>
+  <rect x="150" y="83" width="522" height="202" rx="7" fill="#fff" stroke="#d5dcd5"/>
+  <g class="timing"><path d="M176 91V275M412 91V275M648 91V275"/></g>
+  <g stroke="#d5dcd5" stroke-width="1"><path d="M176 137H648M176 198H648M176 259H648"/></g>
+  <g font-size="17" font-weight="700"><text x="26" y="112">25% duty</text><text x="26" y="173">50% duty</text><text x="26" y="234">75% duty</text></g>
+  <g class="wave"><path d="M176 137V105H235V137H412V105H471V137H648"/><path d="M176 198V166H294V198H412V166H530V198H648"/><path d="M176 259V227H353V259H412V227H589V259H648"/></g>
+  <g class="cursor"><path d="M176 86V281" stroke="#98722a" stroke-width="2.5"/><circle cx="176" cy="86" r="4.5" fill="#98722a"/></g>
+  <g font-size="15"><text x="176" y="302" text-anchor="middle">0</text><text x="412" y="302" text-anchor="middle">T</text><text x="648" y="302" text-anchor="middle">2T</text></g>
+  <text x="26" y="326" font-size="14" fill="#515e54">Duty cycle = on-time / period × 100%. Motor RPM depends on the real system.</text>
+</svg>
